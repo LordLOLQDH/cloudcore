@@ -21,8 +21,12 @@ The browser contains only the Supabase publishable key. Never add a service-role
 
 ## Apple Files / WebDAV
 
-A Supabase Edge Function provides a Basic-authenticated WebDAV endpoint:
+WebDAV runs on a Cloudflare Worker because Supabase Edge Functions do not accept the PROPFIND method required by WebDAV clients.
 
-`https://eopvkwhcgznvubesaszv.supabase.co/functions/v1/cloudcore-webdav/`
+Endpoint:
 
-Sign in with the same CLOUDCORE email and password used on the website. Supported methods include PROPFIND, GET, HEAD, PUT, MKCOL, DELETE and MOVE. The endpoint authenticates each request through Supabase Auth and uses the signed-in user's RLS-scoped client.
+`https://cloudcore-webdav.adam-kraus.workers.dev/`
+
+Sign in with the same CLOUDCORE email and password used on the website. The Worker authenticates through Supabase Auth and accesses the user's rows and private Storage objects with that user's access token. Supported methods: PROPFIND, GET, HEAD, PUT, MKCOL, DELETE and MOVE.
+
+The Supabase Dashboard can also manage stored objects directly under Storage → cloudcore-files. The GitHub Pages app remains the normal CLOUDCORE file interface.
