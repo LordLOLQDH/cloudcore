@@ -21,4 +21,8 @@ The browser contains only the Supabase publishable key. Never add a service-role
 
 ## Apple Files / WebDAV
 
-WebDAV is not implemented yet. GitHub Pages is static hosting and cannot itself provide a WebDAV endpoint. A separate authenticated server-side component is required for Apple Files integration.
+A Supabase Edge Function provides a Basic-authenticated WebDAV endpoint:
+
+`https://eopvkwhcgznvubesaszv.supabase.co/functions/v1/cloudcore-webdav/`
+
+Sign in with the same CLOUDCORE email and password used on the website. Supported methods include PROPFIND, GET, HEAD, PUT, MKCOL, DELETE and MOVE. The endpoint authenticates each request through Supabase Auth and uses the signed-in user's RLS-scoped client.
